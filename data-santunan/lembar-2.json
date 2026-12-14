@@ -1,0 +1,20 @@
+{
+  "periode": "28 Ramadhan 1447 H (Lembar 2 & Penyaluran)",
+  "saldo_awal": 2500000,
+  "transaksi": [
+    {
+      "no": 1,
+      "tanggal": "28-03-2026",
+      "uraian": "Tambahan Donatur Jamaah Masjid",
+      "masuk": 500000,
+      "keluar": 0
+    },
+    {
+      "no": 2,
+      "tanggal": "28-03-2026",
+      "uraian": "Penyaluran Santunan ke-30 Penerima Manfaat (@ Rp 100.000)",
+      "masuk": 0,
+      "keluar": 3000000
+    }
+  ]
+}

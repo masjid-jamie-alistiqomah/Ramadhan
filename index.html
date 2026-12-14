@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Keuangan Ramadhan (Kulsub, Jadwal & Santunan) - Masjid Jamie Al-Istiqomah</title>
+  <meta name="description" content="Portal resmi transparansi keuangan Kuliah Subuh (Kulsub), Jadwal Penceramah Ramadhan, dan Dana Santunan Warga Pengelola Masjid Jamie Al-Istiqomah, Kp. Karangiyuh, Desa Rajamandala, Kec. Rajapolah, Kab. Tasikmalaya.">
+  <meta name="keywords" content="Masjid Jamie Al-Istiqomah, Kas Ramadhan Karangiyuh, Keuangan Kulsub Al-Istiqomah Rajapolah, Santunan Ramadhan Rajamandala Tasikmalaya">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <!-- Font Khusus Papan LED Dot-Matrix Masjid -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Doto:wght@400..900&display=swap" rel="stylesheet">
+  <!-- CDN html2canvas yang sudah diperbaiki -->
+  <script src="https://cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-dark: #0a3622;
+      --primary-deep: #052618;
+      --primary-light: #e8f5e9;
+      --accent: #d4af37;
+      --accent-light: #f3e5ab;
+      --bg: #f4f6f9;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding: 0; line-height: 1.5; }
+    .container { width: 100%; max-width: 100%; min-height: 100vh; margin: 0; background: #ffffff; border-radius: 0; box-shadow: none; overflow: hidden; border: none; }
+    @media screen {
+      .kop-surat {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 2040 / 528;
+        background-color: #052618;
+        background-image: url("banner-masjid.webp");
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        border-bottom: 3px solid var(--accent);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        padding: 0;
+      }
+      .kop-surat .kop-badge, .kop-surat h1, .kop-surat h2, .kop-surat p.alamat { display: none; }
+      .ramadhan-floating-badge {
+        position: absolute;
+        top: 14px;
+        right: 18px;
+        background: linear-gradient(135deg, #052618 0%, #0f5132 100%);
+        color: #f3e5ab;
+        border: 1.5px solid var(--accent);
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        z-index: 10;
+      }
+    }
+
+    /* Sembunyikan Perangkat LED & Jadwal Sholat di Layar Laptop/Desktop */
+    .led-device-wrapper, .mobile-sholat-card { display: none; }
+    .readme-container img { max-width: 100%; height: auto; border-radius: 8px; }
+
+    /* Navigasi 4 Tab Utama (Desktop: Atas) */
+    .nav-tabs { display: flex; background: linear-gradient(180deg, #06291a 0%, #0a3b25 100%); border-bottom: 3px solid var(--accent); overflow-x: auto; }
+    .tab-btn {
+      flex: 1; padding: 13px 16px; background: transparent; border: none; border-radius: 0;
+      font-size: 13.5px; font-weight: 700; color: #e5e7eb; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border-right: 1px solid rgba(212, 175, 55, 0.28); white-space: nowrap; transition: all 0.2s ease;
+    }
+    .tab-btn .tab-icon { font-size: 15px; line-height: 1; }
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn:hover { background-color: rgba(212, 175, 55, 0.14); color: #ffffff; }
+    .tab-btn.active { background: linear-gradient(180deg, #ffffff 0%, #f8faf9 100%); color: var(--primary-dark); box-shadow: inset 0 4px 0 var(--accent); }
+
+    /* Tampilan Area README */
+    .readme-container { display: none; padding: 24px 28px; line-height: 1.7; color: var(--text); max-width: 900px; margin: 0 auto; }
+    .readme-container h1, .readme-container h2, .readme-container h3 { color: var(--primary-dark); margin-top: 18px; margin-bottom: 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+    .readme-container ul, .readme-container ol { padding-left: 22px; margin-bottom: 12px; }
+    .readme-container p { margin-bottom: 10px; }
+    .readme-container blockquote { border-left: 4px solid var(--accent); background: #fffbeb; padding: 10px 14px; margin: 10px 0; color: #374151; }
+    .readme-container table { min-width: auto; margin: 14px 0; border: 1px solid var(--border); }
+    /* Toolbar Kontrol */
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 28px; background: linear-gradient(180deg, #f8faf9 0%, #f1f5f3 100%); border-bottom: 1px solid #d1d9d4; }
+    .select-group { display: flex; align-items: center; gap: 10px; }
+    .select-group label { font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+    select { padding: 8px 12px; border: 1.5px solid #b6c4bc; border-radius: 7px; font-size: 14px; font-weight: 600; background: #ffffff; color: var(--text); cursor: pointer; min-width: 240px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2); }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    button { padding: 9px 15px; border-radius: 7px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1.5px solid transparent; display: inline-flex; align-items: center; gap: 7px; transition: all 0.2s ease; letter-spacing: 0.2px; }
+    button:active { transform: translateY(1px); }
+
+    /* Tombol WA, PDF & IMG */
+    .btn-wa { background: linear-gradient(180deg, #25d366 0%, #1da851 100%); color: #ffffff; border-color: #128c7e; box-shadow: 0 2px 6px rgba(37, 211, 102, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2); }
+    .btn-wa:hover { background: linear-gradient(180deg, #2be06f 0%, #20bd5a 100%); border-color: #0e7367; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.38); transform: translateY(-1px); }
+    .btn-print { background: linear-gradient(180deg, #13653f 0%, #07321f 100%); color: #ffffff; border-color: var(--accent); box-shadow: 0 3px 8px rgba(5, 38, 24, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35); }
+    .btn-print:hover { background: linear-gradient(180deg, #17784b 0%, #0a4229 100%); box-shadow: 0 5px 12px rgba(5, 38, 24, 0.35), 0 0 0 2px rgba(212, 175, 55, 0.3); transform: translateY(-1px); }
+    .btn-img { background: linear-gradient(180deg, #d4af37 0%, #b59124 100%); color: #052618; border-color: #0a3622; box-shadow: 0 3px 8px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+    .btn-img:hover { background: linear-gradient(180deg, #e0bd48 0%, #c49f2b 100%); box-shadow: 0 5px 12px rgba(212, 175, 55, 0.38); transform: translateY(-1px); }
+
+    /* Ringkasan Kartu Saldo */
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; padding: 18px 28px 10px 28px; }
+    .card { background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%); border: 1px solid #dce3df; border-radius: 8px; padding: 14px 16px; border-left: 4px solid var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
+    .card.masuk { border-left-color: #16a34a; background: linear-gradient(180deg, #ffffff 0%, #f4fbf6 100%); }
+    .card.keluar { border-left-color: #dc2626; background: linear-gradient(180deg, #ffffff 0%, #fef6f6 100%); }
+    .card.sisa { border-left-color: var(--accent); border-color: #16a34a; background: linear-gradient(180deg, #fffdf5 0%, #fef7dc 100%); }
+    .card-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .card-value { font-size: 19px; font-weight: 700; color: var(--text); }
+    .card.masuk .card-value { color: #15803d; }
+    .card.keluar .card-value { color: #b91c1c; }
+    .card.sisa .card-value { color: #15803d; }
+
+    @media screen and (min-width: 769px) {
+      .summary-grid { grid-template-columns: repeat(4, 1fr); padding: 14px 28px 6px 28px; gap: 12px; }
+      .card { padding: 8px 14px; }
+      .card-title { font-size: 10.5px; margin-bottom: 2px; }
+      .card-value { font-size: 16.5px; line-height: 1.25; }
+    }
+
+    .info-banner-ramadhan { margin: 14px 28px 4px 28px; padding: 11px 16px; background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%); border: 1px solid #f59e0b; border-left: 4px solid var(--accent); border-radius: 7px; font-size: 13px; color: #78350f; display: none; }
+
+    /* Area Tabel & Pencarian */
+    .table-section { padding: 14px 28px 24px 28px; }
+    .table-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+    .table-header-bar h3 { font-size: 16px; color: var(--primary-dark); }
+    .search-box { padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; width: 240px; }
+    .table-responsive { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    thead { background: linear-gradient(180deg, #0f5132 0%, #093822 100%); color: #ffffff; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb; }
+    th:last-child, td:last-child { border-right: none; }
+    th { font-weight: 600; text-align: center; font-size: 12.5px; letter-spacing: 0.3px; }
+    tbody tr:nth-child(even) { background-color: #f9fafb; }
+    tbody tr:hover { background-color: #f0fdf4; }
+    tbody tr.row-hari-ini { background-color: #fef9c3 !important; border-left: 4px solid var(--accent); }
+
+    .badge-status { display: inline-block; padding: 3px 10px; border-radius: 50px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .badge-selesai { background-color: #e5e7eb; color: #4b5563; }
+    .badge-hari-ini { background: linear-gradient(135deg, #0f5132 0%, #052618 100%); color: #f3e5ab; border: 1px solid var(--accent); }
+    .badge-terjadwal { background-color: #dcfce7; color: #15803d; }
+
+    .text-center { text-align: center; }
+    .text-right { text-align: right; font-variant-numeric: tabular-nums; }
+    .text-masuk { color: #15803d; font-weight: 600; }
+    .text-keluar { color: #b91c1c; font-weight: 600; }
+    .text-sisa { font-weight: 600; color: #111827; }
+    tfoot tr { background-color: #f3f4f6; font-weight: 700; border-top: 2px solid var(--primary); }
+
+    .footer-note { padding: 0 28px 20px 28px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .signature-section { display: none; padding: 20px 40px 30px 40px; justify-content: space-between; text-align: center; font-size: 13px; }
+    .sig-box { width: 220px; }
+    .sig-space { height: 65px; }
+    .sig-line { border-bottom: 1px solid #111827; font-weight: 700; padding-bottom: 2px; }
+
+    /* =========================================================
+       TAMPILAN HP RESPONSIF: PERANGKAT PAPAN LED & KONSOL JADWAL
+       ========================================================= */
+    @media screen and (max-width: 768px) {
+      body { padding: 0; background-color: var(--bg); color: var(--text); overflow-x: hidden; }
+      .container { width: 100%; background: #ffffff; padding-bottom: 78px; }
+      .kop-surat {
+        background-image: url("banner-masjid-hp.webp");
+        aspect-ratio: 1080 / 450;
+        border-bottom: 2px solid var(--accent);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+      .ramadhan-floating-badge { top: 8px; right: 8px; padding: 4px 10px; font-size: 10px; gap: 4px; }
+
+      /* WADAH LUAR PERANGKAT LED (Ada jarak dari tepi kiri & kanan layar) */
+      .led-device-wrapper {
+        display: block;
+        padding: 10px 14px 6px 14px;
+        background: #f4f6f9;
+      }
+
+      /* CASING FISIK PERANGKAT PERSEGI PANJANG DENGAN PENUTUP KIRI & KANAN */
+      .led-device-chassis {
+        display: flex;
+        align-items: stretch;
+        width: 100%;
+        height: 44px;
+        background: #14171a;
+        border-radius: 10px;
+        border: 2px solid #374151;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        overflow: hidden;
+      }
+
+      /* Penutup Ujung Kiri & Kanan (End-Caps dengan aksen sekrup) */
+      .led-endcap {
+        width: 16px;
+        flex-shrink: 0;
+        background: linear-gradient(180deg, #2d333b 0%, #161b22 50%, #0d1117 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 0;
+        position: relative;
+        z-index: 5;
+      }
+      .led-endcap.left { border-right: 2px solid #000000; box-shadow: inset -1px 0 0 rgba(212, 175, 55, 0.4); }
+      .led-endcap.right { border-left: 2px solid #000000; box-shadow: inset 1px 0 0 rgba(212, 175, 55, 0.4); }
+      .led-screw {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #9ca3af 20%, #374151 90%);
+        box-shadow: 0 1px 1px rgba(0,0,0,0.8);
+      }
+
+      /* LAYAR KACA HITAM PEKAT DI TENGAH */
+      .led-screen {
+        flex: 1;
+        position: relative;
+        background-color: #050505;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.95), inset 0 -2px 6px rgba(0, 0, 0, 0.9);
+      }
+
+      /* Kisi-kisi titik lampu LED mati (Dot-Matrix Grid) di latar hitam */
+      .led-dot-grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.06) 1.3px,
+          #050505 1.5px
+        );
+        background-size: 3.5px 3.5px;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      /* Pembagi Zona Warna: 1/3 Awal Hijau, 2/3 Sisanya Merah */
+      .led-color-mask {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, #22ff55 0%, #22ff55 33.33%, #ff2a2a 33.33%, #ff2a2a 100%);
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      /* Garis pemisah tipis yang sangat halus antara panel LED 1/3 dan 2/3 */
+      .led-panel-seam {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 33.33%;
+        width: 1px;
+        background: rgba(255, 255, 255, 0.06);
+        z-index: 4;
+        pointer-events: none;
+      }
+
+      /* Teks Berjalan Putih Terang (yang otomatis diwarnai Hijau 1/3 & Merah 2/3 oleh .led-color-mask) */
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: jalanTeksSholat 18s linear infinite;
+        position: relative;
+        z-index: 1;
+      }
+      /* Teks Berjalan tanpa glow berlebihan agar bintik LED terlihat jelas */
+      .marquee-item {
+        display: inline-flex;
+        align-items: center;
+        padding-right: 48px;
+        font-family: 'Silkscreen', monospace;
+        font-size: 27px;
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #ffffff;
+        text-shadow: none;
+        white-space: nowrap;
+        text-transform: uppercase;
+      }
+
+      @keyframes jalanTeksSholat {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      /* KARTU JADWAL SHOLAT KHUSUS TAB JADWAL (Selaras dengan Perangkat LED di Atasnya) */
+      .mobile-sholat-card {
+        width: calc(100% - 28px);
+        margin: 6px 14px 10px 14px;
+        background: linear-gradient(180deg, #0b1913 0%, #050d0a 100%);
+        border: 2px solid #2d3748;
+        border-top: 2px solid var(--accent);
+        border-radius: 12px;
+        padding: 12px 12px 11px 12px;
+        color: #ffffff;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      /* Judul "JADWAL WAKTU SHOLAT" di bagian atas kartu */
+      .sholat-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      }
+      .sholat-card-title {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: #f3e5ab;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .sholat-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: #22ff55;
+        box-shadow: 0 0 8px #22ff55;
+        animation: kedipLed 1.5s infinite;
+      }
+      @keyframes kedipLed {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+      }
+
+      /* Grid Simetris 3 Kolom x 2 Baris (Imsak, Subuh, Dzuhur | Ashar, Maghrib, Isya) */
+      .sholat-grid-6 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        width: 100%;
+      }
+      .sholat-box {
+        background: #080c0a;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        padding: 8px 4px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+        transition: all 0.25s ease;
+      }
+      /* Efek titik-titik LED tipis di dalam kotak jam */
+      .sholat-box::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 3px 3px;
+        pointer-events: none;
+      }
+      .sholat-box .nama-sholat {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: #9ca3af;
+        margin-bottom: 3px;
+        position: relative;
+        z-index: 1;
+      }
+      .sholat-box .jam-sholat {
+        font-family: 'Silkscreen', monospace;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #22ff55;
+        text-shadow: 0 0 8px rgba(34, 255, 85, 0.55);
+        line-height: 1.2;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Kotak Aktif (Waktu Sholat/Imsak Terdekat Berikutnya menyala Merah/Emas) */
+      .sholat-box.aktif {
+        background: linear-gradient(180deg, #2a0808 0%, #140303 100%);
+        border: 1.5px solid #ff3b3b;
+        box-shadow: 0 0 12px rgba(255, 42, 42, 0.4), inset 0 2px 6px rgba(0, 0, 0, 0.8);
+        transform: translateY(-1px);
+      }
+      .sholat-box.aktif .nama-sholat {
+        color: #fca5a5;
+        font-weight: 800;
+      }
+      .sholat-box.aktif .jam-sholat {
+        color: #ff3b3b;
+        text-shadow: 0 0 10px rgba(255, 59, 59, 0.85);
+      }
+
+      .sholat-lokasi {
+        margin-top: 9px;
+        padding-top: 7px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #d1d5db;
+        letter-spacing: 0.2px;
+        line-height: 1.35;
+      }
+
+      /* 4 Tombol Pindah ke Bawah (Bottom Navigation Bar) */
+      .nav-tabs {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: linear-gradient(180deg, #07311f 0%, #041c12 100%);
+        border-top: 2px solid var(--accent);
+        border-bottom: none;
+        box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.25);
+        overflow-x: visible;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .tab-btn {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 9px 4px 8px 4px;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #a7c4b5;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.2;
+        border-right: none;
+        border-bottom: none;
+        position: relative;
+      }
+      .tab-btn .tab-icon { font-size: 18px; display: block; transition: transform 0.2s ease; }
+      .tab-btn:hover { background-color: rgba(212, 175, 55, 0.08); color: #f3e5ab; }
+      .tab-btn.active {
+        background: radial-gradient(circle at top, rgba(212, 175, 55, 0.2) 0%, transparent 75%);
+        color: #f3e5ab;
+        font-weight: 700;
+        box-shadow: inset 0 3px 0 var(--accent);
+      }
+      .tab-btn.active .tab-icon { transform: translateY(-1px) scale(1.08); }
+
+      .toolbar { flex-direction: column; align-items: stretch; padding: 14px 16px; gap: 10px; }
+      .select-group { flex-direction: column; align-items: stretch; gap: 6px; }
+      .select-group label { font-size: 12.5px; letter-spacing: 0.3px; }
+      select { min-width: 0; width: 100%; font-size: 13px; }
+      .btn-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; width: 100%; }
+      .btn-group button { justify-content: center; width: 100%; padding: 9px 6px; font-size: 11.5px; gap: 5px; }
+      .btn-print { background: linear-gradient(180deg, #167348 0%, #093d26 100%); border-color: var(--accent); }
+      .info-banner-ramadhan { margin: 12px 16px 2px 16px; padding: 10px 12px; font-size: 12px; }
+      .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); padding: 14px 16px 8px 16px; gap: 10px; }
+      .card { padding: 11px 12px; background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--accent); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); }
+      .card.masuk { border-left-color: #16a34a; }
+      .card.keluar { border-left-color: #dc2626; }
+      .card.sisa { border-left-color: var(--primary); }
+      .card-title { font-size: 10px; margin-bottom: 3px; color: var(--muted); }
+      .card-value { font-size: 15px; color: var(--text); }
+      .card.masuk .card-value { color: #15803d; }
+      .card.keluar .card-value { color: #b91c1c; }
+      .card.sisa .card-value { color: var(--primary-dark); }
+      .table-section { padding: 12px 16px 20px 16px; }
+      .table-header-bar { flex-direction: column; align-items: stretch; }
+      .table-header-bar h3 { color: var(--primary-dark); font-size: 14.5px; line-height: 1.4; }
+      .search-box { width: 100%; }
+      .table-responsive { background-color: #ffffff; color: var(--text); border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
+      .readme-container { padding: 18px 16px; }
+      .readme-container h1 { font-size: 19px; line-height: 1.3; }
+      .readme-container h2 { font-size: 16px; line-height: 1.35; }
+      .readme-container h3 { font-size: 14.5px; }
+      .footer-note { padding: 0 16px 20px 16px; color: var(--muted); }
+      #toast-loading { bottom: 76px; width: max-content; max-width: 92vw; font-size: 12.5px; padding: 10px 16px; }
+    }
+
+    @media screen and (max-width: 480px) {
+      .tab-btn { font-size: 10px; padding: 8px 2px 7px 2px; }
+      .tab-btn .tab-icon { font-size: 17px; }
+      .btn-group { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+      .btn-group button { padding: 8px 4px; font-size: 10.5px; gap: 4px; }
+      .summary-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .card { padding: 9px 10px; }
+      .card-title { font-size: 9.5px; }
+      .card-value { font-size: 13.5px; }
+      table { min-width: 600px; font-size: 12.5px; }
+      th, td { padding: 8px 10px; }
+      .footer-note { padding: 0 16px 16px 16px; font-size: 11px; }
+    }
+
+    /* Pengaturan Cetak A4 */
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #fff !important; color: #000 !important; padding: 0; }
+      .container { background: #fff !important; box-shadow: none; border: none; max-width: 100%; min-height: auto; padding-bottom: 0 !important; }
+      .kop-surat { background: #fff !important; background-image: none !important; color: #000 !important; border-bottom: 2px solid #000; padding: 10px 0 14px 0; text-align: center; aspect-ratio: auto !important; max-height: none !important; box-shadow: none !important; }
+      .kop-badge, .ramadhan-floating-badge, .led-device-wrapper, .mobile-sholat-card, .nav-tabs, .toolbar, .search-box, .info-banner-ramadhan, #toast-loading { display: none !important; }
+      .kop-surat h1, .kop-surat h2 { display: block !important; color: #000 !important; }
+      .kop-surat p.alamat { display: block !important; color: #222 !important; }
+      .summary-grid { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; padding: 12px 0; gap: 8px; }
+      .card { border: 1px solid #999; background: #fff !important; box-shadow: none; padding: 7px 9px; }
+      .card-title { font-size: 9.5px; margin-bottom: 2px; color: #555 !important; }
+      .card-value { font-size: 13px; color: #000 !important; }
+      .table-section { padding: 8px 0; }
+      .table-header-bar h3 { color: #000 !important; }
+      table { font-size: 11px; }
+      th, td { padding: 5px 8px; border: 1px solid #666; }
+      thead { background: #e5e7eb !important; background-color: #e5e7eb !important; color: #000 !important; -webkit-print-color-adjust: exact; }
+      .signature-section { display: flex !important; page-break-inside: avoid; }
+      .footer-note { padding: 8px 0; font-size: 10px; color: #444 !important; }
+    }
+
+    /* Kotak Notifikasi Mengambang */
+    #toast-loading { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #0d3b2e, #145340); color: #f5e6c4; border: 1px solid #d4af37; padding: 12px 20px; border-radius: 50px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; z-index: 9999; transition: opacity 0.4s ease, transform 0.4s ease; }
+    .spinner-emas { width: 18px; height: 18px; border: 2.5px solid rgba(212, 175, 55, 0.3); border-top-color: #d4af37; border-radius: 50%; animation: putar 0.8s linear infinite; }
+    @keyframes putar { to { transform: rotate(360deg); } }
+    .toast-sembunyi { opacity: 0; pointer-events: none; transform: translate(-50%, 20px) !important; }
+    /* =========================================================
+       TOMBOL MENGAMBANG "SARAN" BISA DIGESER & MENEMPEL KE SISI
+       ========================================================= */
+    .fab-saran {
+      position: fixed;
+      right: 16px;
+      bottom: 80px;
+      z-index: 999;
+      display: none; /* Otomatis muncul hanya di Tab 4 */
+      align-items: center;
+      gap: 9px;
+      padding: 11px 18px;
+      background: linear-gradient(135deg, #0f5132 0%, #052618 100%);
+      color: #f3e5ab;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      border-radius: 50px;
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 8px 22px rgba(5, 38, 24, 0.38), 0 0 0 0 rgba(212, 175, 55, 0.5);
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none; /* Mencegah layar ikut ter-scroll saat tombol digeser di HP */
+      transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.2s ease,
+                  box-shadow 0.25s ease;
+      animation: pulseEmasFab 2.8s infinite;
+    }
+
+    /* Matikan transisi posisi saat sedang jari/mouse menggeser tombol */
+    .fab-saran.dragging {
+      transition: none !important;
+      cursor: grabbing;
+      transform: scale(1.06);
+      box-shadow: 0 14px 30px rgba(5, 38, 24, 0.55), 0 0 14px rgba(212, 175, 55, 0.6);
+    }
+
+    .fab-saran:hover {
+      background: linear-gradient(135deg, #146c43 0%, #0a3622 100%);
+      color: #ffffff;
+    }
+
+    .fab-saran-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f3e5ab 0%, #d4af37 100%);
+      color: #052618;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes pulseEmasFab {
+      0% { box-shadow: 0 8px 22px rgba(5, 38, 24, 0.38), 0 0 0 0 rgba(212, 175, 55, 0.55); }
+      70% { box-shadow: 0 8px 22px rgba(5, 38, 24, 0.38), 0 0 0 10px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 8px 22px rgba(5, 38, 24, 0.38), 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+
+    @media screen and (min-width: 769px) {
+      .fab-saran {
+        right: 24px;
+        bottom: 24px;
+        padding: 12px 20px;
+        font-size: 14px;
+      }
+    }
+
+    @media print {
+      .fab-saran { display: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container" id="areaCapture">
+    <!-- Kop Surat Resmi -->
+    <header class="kop-surat">
+      <div class="ramadhan-floating-badge">🌙 Edisi Khusus Ramadhan</div>
+      <div class="kop-badge">Transparansi Keuangan Ramadhan</div>
+      <h1>Panitia Ramadhan / Pengelola</h1>
+      <h2>Masjid Jamie Al-Istiqomah</h2>
+      <p class="alamat">Kp. Karangiyuh, Jl. Cisurian-Cihateup, Desa Rajamandala, Kec. Rajapolah, Kab. Tasikmalaya</p>
+    </header>
+
+    <!-- PERANGKAT RUNNING TEXT LED DIGITAL (HP Saja, Tampil di Semua Tab) -->
+    <div class="led-device-wrapper" id="runningBarSholat" data-html2canvas-ignore="true">
+      <div class="led-device-chassis">
+        <!-- Penutup Ujung Kiri -->
+        <div class="led-endcap left">
+          <span class="led-screw"></span>
+          <span class="led-screw"></span>
+        </div>
+
+        <!-- Layar Kaca Hitam dengan Zona 1/3 Hijau & 2/3 Merah + Kisi Lampu LED -->
+        <div class="led-screen">
+          <div class="marquee-track" id="marqueeTrackSholat">
+            <span class="marquee-item">MEMUAT JADWAL SHOLAT WILAYAH RAJAPOLAH TASIKMALAYA...</span>
+            <span class="marquee-item">MEMUAT JADWAL SHOLAT WILAYAH RAJAPOLAH TASIKMALAYA...</span>
+          </div>
+          <div class="led-color-mask"></div>
+          <div class="led-dot-grid"></div>
+          <div class="led-panel-seam"></div>
+        </div>
+
+        <!-- Penutup Ujung Kanan -->
+        <div class="led-endcap right">
+          <span class="led-screw"></span>
+          <span class="led-screw"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KARTU JADWAL WAKTU SHOLAT HARIAN (Khusus Tab Jadwal pada Layar HP) -->
+    <div class="mobile-sholat-card" id="kartuSholatMobile" data-html2canvas-ignore="true">
+      <!-- Judul Bagian Waktu Sholat -->
+      <div class="sholat-card-header">
+        <div class="sholat-card-title">
+          <span class="sholat-live-dot"></span>
+          <span>Jadwal Waktu Sholat</span>
+        </div>
+        <span style="font-size: 10px; color: #9ca3af; font-weight: 700;">WIB</span>
+      </div>
+
+      <!-- Grid 2 Baris x 3 Kolom: Imsak, Subuh, Dzuhur | Ashar, Maghrib, Isya -->
+      <div class="sholat-grid-6">
+        <div class="sholat-box" id="box-imsak">
+          <div class="nama-sholat">Imsak</div>
+          <div class="jam-sholat" id="jam-imsak">--:--</div>
+        </div>
+        <div class="sholat-box" id="box-subuh">
+          <div class="nama-sholat">Subuh</div>
+          <div class="jam-sholat" id="jam-subuh">--:--</div>
+        </div>
+        <div class="sholat-box" id="box-dzuhur">
+          <div class="nama-sholat">Dzuhur</div>
+          <div class="jam-sholat" id="jam-dzuhur">--:--</div>
+        </div>
+        <div class="sholat-box" id="box-ashar">
+          <div class="nama-sholat">Ashar</div>
+          <div class="jam-sholat" id="jam-ashar">--:--</div>
+        </div>
+        <div class="sholat-box" id="box-maghrib">
+          <div class="nama-sholat">Maghrib</div>
+          <div class="jam-sholat" id="jam-maghrib">--:--</div>
+        </div>
+        <div class="sholat-box" id="box-isya">
+          <div class="nama-sholat">Isya</div>
+          <div class="jam-sholat" id="jam-isya">--:--</div>
+        </div>
+      </div>
+
+      <!-- Alamat Lengkap -->
+      <div class="sholat-lokasi">
+        📍 Kp. Karang Iyuh, Rajamandala, Rajapolah, Tasikmalaya
+      </div>
+    </div>
+
+    <!-- Menu 4 Tab Navigasi (Atas di Desktop, Bawah di HP) -->
+    <nav class="nav-tabs" data-html2canvas-ignore="true">
+      <button class="tab-btn active" onclick="pindahTab('kulsub', this)">
+        <span class="tab-icon">🕌</span>
+        <span>Kulsub</span>
+      </button>
+      <button class="tab-btn" onclick="pindahTab('jadwal', this)">
+        <span class="tab-icon">📅</span>
+        <span>Jadwal</span>
+      </button>
+      <button class="tab-btn" onclick="pindahTab('santunan', this)">
+        <span class="tab-icon">🤲</span>
+        <span>Santunan</span>
+      </button>
+      <button class="tab-btn" onclick="pindahTab('info', this)">
+        <span class="tab-icon">ℹ️</span>
+        <span>Info & Panduan</span>
+      </button>
+    </nav>
+
+    <!-- Wadah Khusus README.md -->
+    <div id="areaReadme" class="readme-container">Memuat informasi...</div>
+
+    <!-- Area Laporan & Jadwal Ramadhan -->
+    <div id="areaKeuangan">
+      <div class="toolbar" data-html2canvas-ignore="true">
+        <div class="select-group" id="groupPilihLembar">
+          <label for="pilihLembar">Pilih Arsip Lembar:</label>
+          <select id="pilihLembar" onchange="gantiLembar()"></select>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn-wa" onclick="bagikanWhatsApp()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.115.553 4.102 1.523 5.834l-1.624 5.928 6.077-1.595c1.685.918 3.611 1.444 5.673 1.444 6.627 0 12-5.373 12-12 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            <span>Bagikan WA</span>
+          </button>
+
+          <button class="btn-print" onclick="window.print()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f3e5ab" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Unduh PDF</span>
+          </button>
+
+          <button class="btn-img" onclick="unduhGambar()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#052618" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Unduh IMG</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-grid" id="summaryGrid">
+        <div class="card" id="card1">
+          <div class="card-title" id="titleCard1">Saldo Awal Lembar</div>
+          <div class="card-value" id="valSaldoAwal">Rp 0</div>
+        </div>
+        <div class="card masuk" id="card2">
+          <div class="card-title" id="titleCard2">Total Pemasukan</div>
+          <div class="card-value" id="valTotalMasuk">Rp 0</div>
+        </div>
+        <div class="card keluar" id="card3">
+          <div class="card-title" id="titleCard3">Total Pengeluaran</div>
+          <div class="card-value" id="valTotalKeluar">Rp 0</div>
+        </div>
+        <div class="card sisa" id="card4">
+          <div class="card-title" id="titleCard4">Saldo Akhir</div>
+          <div class="card-value" id="valSaldoAkhir">Rp 0</div>
+        </div>
+      </div>
+      <div class="table-section">
+        <div class="table-header-bar">
+          <h3 id="judulPeriode">Rincian Transaksi Kas Kulsub</h3>
+          <input type="text" id="cariInput" class="search-box" placeholder="Cari uraian atau tanggal..." onkeyup="filterTabel()" data-html2canvas-ignore="true">
+        </div>
+
+        <div class="table-responsive">
+          <table id="tabelKas">
+            <thead id="headTabel">
+              <tr>
+                <th style="width: 50px;">NO</th>
+                <th style="width: 115px;">TGL-BLN-THN</th>
+                <th>URAIAN</th>
+                <th style="width: 130px;">MASUK (RP)</th>
+                <th style="width: 130px;">KELUAR (RP)</th>
+                <th style="width: 140px;">SISA SALDO (RP)</th>
+              </tr>
+            </thead>
+            <tbody id="isiTabel"></tbody>
+            <tfoot id="footTabel">
+              <tr>
+                <td colspan="3" class="text-right">TOTAL REKAPITULASI LEMBAR INI</td>
+                <td class="text-right text-masuk" id="footMasuk">0</td>
+                <td class="text-right text-keluar" id="footKeluar">0</td>
+                <td class="text-right text-sisa" id="footSisa">0</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <span id="catatanKiri">* Dicetak dari Sistem Informasi Keuangan Ramadhan Pengelola Masjid Jamie Al-Istiqomah.</span>
+        <span id="statusData">Status: Terverifikasi sesuai buku manual.</span>
+      </div>
+
+      <div class="signature-section">
+        <div class="sig-box">
+          <div>Mengetahui,</div>
+          <div><strong>Ketua Pengelola Al-Istiqomah</strong></div>
+          <div class="sig-space"></div>
+          <div class="sig-line">( ........................................ )</div>
+        </div>
+        <div class="sig-box">
+          <div>Rajapolah, <span id="tglCetak">.................... 2026</span></div>
+          <div><strong id="labelBendahara">Bendahara Kulsub Ramadhan</strong></div>
+          <div class="sig-space"></div>
+          <div class="sig-line">( ........................................ )</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tombol Melayang Saran & Pertanyaan (Bisa Digeser & Menempel ke Sisi, Khusus Tab 4) -->
+  <a href="saran.html" id="fabSaran" class="fab-saran" data-html2canvas-ignore="true" title="Geser posisi atau klik untuk mengirim Saran">
+    <span class="fab-saran-icon">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        <line x1="9" y1="10" x2="15" y2="10"/>
+        <line x1="9" y1="14" x2="13" y2="14"/>
+      </svg>
+    </span>
+    <span>Saran</span>
+  </a>
+
+  <!-- Notifikasi Loading Mengambang -->
+  <div id="toast-loading" data-html2canvas-ignore="true">
+    <div class="spinner-emas" id="toast-spinner"></div>
+    <span id="toast-teks">Memuat laporan Ramadhan... (<strong id="hitung-detik">12</strong> dtk)</span>
+  </div>
+
+  <script>
+    let tabAktif = 'kulsub';
+    let dataAktif = null;
+    let readmeDimuat = false;
+
+    // Jadwal imsak & sholat cadangan untuk wilayah Kab. Tasikmalaya / Rajapolah (WIB)
+    let jadwalSholatHariIni = {
+      imsak: "03:58",
+      subuh: "04:08",
+      dzuhur: "11:46",
+      ashar: "15:12",
+      maghrib: "18:01",
+      isya: "19:16"
+    };
+
+    function dapatkanWaktuWIB() {
+      const strWIB = new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" });
+      return new Date(strWIB);
+    }
+
+    function aturVisibilitasKartuSholatHP() {
+      const kartu = document.getElementById('kartuSholatMobile');
+      if (!kartu) return;
+      if (window.innerWidth <= 768 && tabAktif === 'jadwal') {
+        kartu.style.display = 'block';
+      } else {
+        kartu.style.display = 'none';
+      }
+    }
+
+    // Mengambil jadwal imsak & sholat otomatis (API Kemenag / MyQuran ID Kab. Tasikmalaya: 1223)
+    async function ambilJadwalSholatOtomatis() {
+      const wib = dapatkanWaktuWIB();
+      const thn = wib.getFullYear();
+      const bln = String(wib.getMonth() + 1).padStart(2, '0');
+      const tgl = String(wib.getDate()).padStart(2, '0');
+
+      try {
+        const res = await fetch(`https://api.myquran.com/v2/sholat/jadwal/1223/${thn}/${bln}/${tgl}`);
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.status && json.data && json.data.jadwal) {
+            const j = json.data.jadwal;
+            jadwalSholatHariIni = {
+              imsak: j.imsak,
+              subuh: j.subuh,
+              dzuhur: j.dzuhur,
+              ashar: j.ashar,
+              maghrib: j.maghrib,
+              isya: j.isya
+            };
+          }
+        }
+      } catch (e) {
+        console.warn("Memakai jadwal sholat cadangan lokal:", e);
+      }
+      perbaruiTampilanSholat();
+    }
+
+    function perbaruiTampilanSholat() {
+      const daftarWaktu = [
+        { id: 'imsak', nama: 'Imsak', jam: jadwalSholatHariIni.imsak },
+        { id: 'subuh', nama: 'Subuh', jam: jadwalSholatHariIni.subuh },
+        { id: 'dzuhur', nama: 'Dzuhur', jam: jadwalSholatHariIni.dzuhur },
+        { id: 'ashar', nama: 'Ashar', jam: jadwalSholatHariIni.ashar },
+        { id: 'maghrib', nama: 'Maghrib', jam: jadwalSholatHariIni.maghrib },
+        { id: 'isya', nama: 'Isya', jam: jadwalSholatHariIni.isya }
+      ];
+
+      // Isi angka jam ke 6 kotak jadwal di tab Jadwal
+      daftarWaktu.forEach(w => {
+        const elJam = document.getElementById(`jam-${w.id}`);
+        if (elJam) elJam.textContent = w.jam;
+        const elBox = document.getElementById(`box-${w.id}`);
+        if (elBox) elBox.classList.remove('aktif');
+      });
+
+      const sekarang = dapatkanWaktuWIB();
+      const menitSekarang = sekarang.getHours() * 60 + sekarang.getMinutes();
+
+      let targetSholat = null;
+      let selisihMenit = 0;
+
+      for (let i = 0; i < daftarWaktu.length; i++) {
+        const [jj, mm] = daftarWaktu[i].jam.split(':').map(Number);
+        const menitSholat = jj * 60 + mm;
+        if (menitSholat > menitSekarang) {
+          targetSholat = daftarWaktu[i];
+          selisihMenit = menitSholat - menitSekarang;
+          break;
+        }
+      }
+
+      // Jika sudah lewat Isya, target berikutnya adalah Imsak esok hari
+      if (!targetSholat) {
+        targetSholat = daftarWaktu[0];
+        const [jj, mm] = targetSholat.jam.split(':').map(Number);
+        const menitImsakBesok = (24 * 60) + (jj * 60 + mm);
+        selisihMenit = menitImsakBesok - menitSekarang;
+      }
+
+      // Sorot kotak waktu terdekat di kartu jadwal
+      const kotakAktif = document.getElementById("box-" + targetSholat.id);
+      if (kotakAktif) kotakAktif.classList.add("aktif");
+
+      // Hitung jam dan menit tersisa untuk papan LED berjalan (tanpa emoji agar titik LED murni)
+      const jamSisa = Math.floor(selisihMenit / 60);
+      const menitSisa = selisihMenit % 60;
+      const labelWaktu = targetSholat.id === 'imsak' ? 'Imsak' : `Sholat ${targetSholat.nama}`;
+      const teksLed = `${jamSisa} jam - ${menitSisa} menit menuju Waktu ${labelWaktu} (${targetSholat.jam} WIB)   ***   `;
+
+      const track = document.getElementById('marqueeTrackSholat');
+      if (track) {
+        track.innerHTML = `
+          <span class="marquee-item">${teksLed}</span>
+          <span class="marquee-item">${teksLed}</span>
+        `;
+      }
+    }
+
+    function formatAngka(num) {
+      if (!num || num === 0) return "";
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function formatRupiah(num) {
+      return "Rp " + (num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function renderMarkdownSederhana(md) {
+      let html = md
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      html = html.replace(/&lt;img\s+([^&]+?)&gt;/gi, '<img $1>');
+      html = html.replace(/```([\s\(\S\)]*?)```/g, '<pre style="background:#f3f4f6;color:#1f2937;padding:10px;border-radius:6px;overflow-x:auto;margin:10px 0;"><code>$1</code></pre>');
+      html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+      html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+      html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+      html = html.replace(/^&gt; (.*$)/gim, '<blockquote>$1</blockquote>');
+      html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+      html = html.replace(/^---$/gim, '<hr style="border:none;border-top:1px solid rgba(212,175,55,0.35);margin:16px 0;">');
+
+      const lines = html.split('\n');
+      let inUl = false;
+      let out = [];
+
+      for (let line of lines) {
+        const trimmed = line.trim();
+        if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+          if (!inUl) { out.push('<ul>'); inUl = true; }
+          out.push('<li>' + trimmed.substring(2) + '</li>');
+        } else {
+          if (inUl) { out.push('</ul>'); inUl = false; }
+          if (trimmed === '') {
+            out.push('');
+          } else if (/^<(h[1-3]|blockquote|hr|pre|ul|ol|li)/.test(trimmed)) {
+            out.push(trimmed);
+          } else {
+            out.push('<p>' + trimmed + '</p>');
+          }
+        }
+      }
+      if (inUl) out.push('</ul>');
+      return out.join('\n');
+    }
+
+    let cacheDaftar = { kulsub: [], santunan: [] };
+    let cacheData = { kulsub: {}, jadwal: null, santunan: {} };
+
+    async function muatDataJSON() {
+      const tugasKulsub = (async () => {
+        try {
+          const res = await fetch('data-kulsub/daftar.json');
+          if (res.ok) {
+            const daftar = await res.json();
+            cacheDaftar.kulsub = daftar.map((item, idx) => ({
+              id: item.id || item.file || ('lembar-' + (idx + 1)),
+              judul: item.judul,
+              file: item.file
+            }));
+            await Promise.all(cacheDaftar.kulsub.map(async (item) => {
+              const r = await fetch('data-kulsub/' + item.file);
+              if (r.ok) {
+                const d = await r.json();
+                if (!d.id) d.id = item.id;
+                cacheData.kulsub[item.id] = d;
+              }
+            }));
+          }
+        } catch (e) { console.error("Error Kulsub:", e); }
+      })();
+
+      const tugasJadwal = (async () => {
+        try {
+          const res = await fetch('data-jadwal.json');
+          if (res.ok) {
+            cacheData.jadwal = await res.json();
+          }
+        } catch (e) { console.error("Error Jadwal:", e); }
+      })();
+
+      const tugasSantunan = (async () => {
+        try {
+          const res = await fetch('data-santunan/daftar.json');
+          if (res.ok) {
+            const daftar = await res.json();
+            cacheDaftar.santunan = daftar.map((item, idx) => ({
+              id: item.id || item.file || ('santunan-' + (idx + 1)),
+              judul: item.judul,
+              file: item.file
+            }));
+            await Promise.all(cacheDaftar.santunan.map(async (item) => {
+              const r = await fetch('data-santunan/' + item.file);
+              if (r.ok) {
+                const d = await r.json();
+                if (!d.id) d.id = item.id;
+                cacheData.santunan[item.id] = d;
+              }
+            }));
+          }
+        } catch (e) { console.error("Error Santunan:", e); }
+      })();
+
+      await tugasKulsub;
+      inisialisasi();
+      if (typeof selesaiLoading === 'function') selesaiLoading();
+
+      await Promise.all([tugasJadwal, tugasSantunan]);
+      if (tabAktif !== 'kulsub') inisialisasi();
+    }
+
+    function pindahTab(namaTab, elemenBtn) {
+      tabAktif = namaTab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (elemenBtn) elemenBtn.classList.add('active');
+
+      aturVisibilitasKartuSholatHP();
+
+      const areaKeuangan = document.getElementById('areaKeuangan');
+      const areaReadme = document.getElementById('areaReadme');
+      const fabSaran = document.getElementById('fabSaran');
+
+      if (namaTab === 'info') {
+        areaKeuangan.style.display = 'none';
+        areaReadme.style.display = 'block';
+        if (fabSaran) fabSaran.style.display = 'inline-flex';
+        muatReadme();
+      } else {
+        areaKeuangan.style.display = 'block';
+        areaReadme.style.display = 'none';
+        if (fabSaran) fabSaran.style.display = 'none';
+        inisialisasi();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function muatReadme() {
+      if (readmeDimuat) return;
+      const box = document.getElementById('areaReadme');
+      try {
+        const res = await fetch('README.md');
+        if (!res.ok) throw new Error('Gagal memuat README.md');
+        const teks = await res.text();
+        box.innerHTML = renderMarkdownSederhana(teks);
+        readmeDimuat = true;
+      } catch (e) {
+        box.innerHTML = '<p style="color:#b91c1c;">Gagal memuat file README.md.</p>';
+      }
+    }
+
+    function aturModeTabel(mode) {
+      const summaryGrid = document.getElementById("summaryGrid");
+      const headTabel = document.getElementById("headTabel");
+      const footTabel = document.getElementById("footTabel");
+      const cariInput = document.getElementById("cariInput");
+
+      if (mode === 'jadwal') {
+        summaryGrid.style.display = 'none';
+        footTabel.style.display = 'none';
+        cariInput.placeholder = "Cari hari, tanggal, atau nama penceramah...";
+        headTabel.innerHTML = `
+          <tr>
+            <th style="width: 75px;">HARI KE</th>
+            <th style="width: 140px;">TANGGAL</th>
+            <th>PENCERAMAH / MUBALIGH</th>
+            <th>TEMA / KETERANGAN</th>
+            <th style="width: 125px;">STATUS</th>
+          </tr>
+        `;
+      } else {
+        summaryGrid.style.display = 'grid';
+        footTabel.style.display = 'table-footer-group';
+        cariInput.placeholder = "Cari uraian atau tanggal...";
+        headTabel.innerHTML = `
+          <tr>
+            <th style="width: 50px;">NO</th>
+            <th style="width: 115px;">TGL-BLN-THN</th>
+            <th>URAIAN</th>
+            <th style="width: 130px;">MASUK (RP)</th>
+            <th style="width: 130px;">KELUAR (RP)</th>
+            <th style="width: 140px;">SISA SALDO (RP)</th>
+          </tr>
+        `;
+      }
+    }
+
+    function inisialisasi() {
+      const selectGroup = document.getElementById("groupPilihLembar");
+      const select = document.getElementById("pilihLembar");
+      const tbody = document.getElementById("isiTabel");
+      const labelBendahara = document.getElementById("labelBendahara");
+      const catatanKiri = document.getElementById("catatanKiri");
+      const statusData = document.getElementById("statusData");
+      const labelTotalFoot = document.querySelector("#footTabel td");
+
+      if (labelBendahara) {
+        if (tabAktif === 'kulsub') labelBendahara.textContent = "Bendahara Kulsub Ramadhan";
+        if (tabAktif === 'jadwal') labelBendahara.textContent = "Seksi Dakwah & Ibadah";
+        if (tabAktif === 'santunan') labelBendahara.textContent = "Koordinator Santunan Ramadhan";
+      }
+
+      if (tabAktif === 'jadwal') {
+        selectGroup.style.display = 'none';
+        aturModeTabel('jadwal');
+        const jadwalData = cacheData.jadwal;
+        document.getElementById("judulPeriode").textContent = "Jadwal Kuliah Subuh Ramadhan — " + (jadwalData?.periode || "25 Hari");
+        if (catatanKiri) catatanKiri.textContent = "* Dicetak dari Data Panitia Kulsub Ramadhan Masjid Jamie Al-Istiqomah.";
+        if (statusData) statusData.textContent = "Status: Jadwal resmi Panitia Ramadhan.";
+        if (!jadwalData || !jadwalData.jadwal) {
+          tbody.innerHTML = '<tr><td colspan="5" class="text-center" style="color:#b91c1c; padding:20px;">File <b>data-jadwal.json</b> belum tersedia.</td></tr>';
+          return;
+        }
+        dataAktif = jadwalData;
+        document.getElementById("cariInput").value = "";
+        renderTabelJadwal(jadwalData);
+        return;
+      }
+
+      selectGroup.style.display = 'flex';
+      aturModeTabel('keuangan');
+      if (labelTotalFoot) labelTotalFoot.textContent = "TOTAL REKAPITULASI LEMBAR INI";
+
+      if (tabAktif === 'santunan') {
+        document.getElementById("judulPeriode").textContent = "Rincian Dana Santunan — 28 Ramadhan (Dhuhur – Ashar)";
+        if (catatanKiri) catatanKiri.textContent = "* Dicetak dari Sistem Informasi Santunan Ramadhan Kp. Karangiyuh, Desa Rajamandala, Rajapolah, Tasikmalaya.";
+        if (statusData) statusData.textContent = "Status: Terverifikasi sesuai catatan panitia santunan.";
+      } else {
+        document.getElementById("judulPeriode").textContent = "Rincian Transaksi Kas Kulsub";
+        if (catatanKiri) catatanKiri.textContent = "* Dicetak dari Sistem Informasi Keuangan Ramadhan Pengelola Masjid Jamie Al-Istiqomah.";
+        if (statusData) statusData.textContent = "Status: Terverifikasi sesuai buku manual.";
+      }
+
+      const daftar = cacheDaftar[tabAktif];
+      if (!daftar || daftar.length === 0) {
+        select.innerHTML = '<option>Belum ada data</option>';
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center" style="color:#b91c1c; padding:20px;">File <b>data-${tabAktif}/daftar.json</b> belum tersedia.</td></tr>`;
+        resetRingkasan();
+        return;
+      }
+
+      select.innerHTML = "";
+      daftar.forEach((item) => {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = item.judul;
+        select.appendChild(opt);
+      });
+      select.selectedIndex = daftar.length - 1;
+      gantiLembar();
+    }
+
+    function gantiLembar() {
+      const id = document.getElementById("pilihLembar").value;
+      const lembar = cacheData[tabAktif][id];
+      const tbody = document.getElementById("isiTabel");
+
+      if (!lembar) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center" style="color:#b91c1c; padding:20px;">Data lembar belum dimuat.</td></tr>';
+        resetRingkasan();
+        return;
+      }
+
+      dataAktif = lembar;
+      const judulKategori = tabAktif === 'santunan' ? 'Rincian Dana Santunan' : 'Rincian Transaksi Kas Kulsub';
+      document.getElementById("judulPeriode").textContent = judulKategori + " — " + lembar.periode;
+      document.getElementById("cariInput").value = "";
+      renderTabel(lembar);
+    }
+
+    function resetRingkasan() {
+      document.getElementById("valSaldoAwal").textContent = "Rp 0";
+      document.getElementById("valTotalMasuk").textContent = "Rp 0";
+      document.getElementById("valTotalKeluar").textContent = "Rp 0";
+      document.getElementById("valSaldoAkhir").textContent = "Rp 0";
+      document.getElementById("footMasuk").textContent = "0";
+      document.getElementById("footKeluar").textContent = "0";
+      document.getElementById("footSisa").textContent = "0";
+    }
+
+    function renderTabel(lembar) {
+      const tbody = document.getElementById("isiTabel");
+      tbody.innerHTML = "";
+
+      let saldoBerjalan = lembar.saldo_awal || 0;
+      let totalMasuk = 0;
+      let totalKeluar = 0;
+
+      (lembar.transaksi || []).forEach((row) => {
+        const masuk = Number(row.masuk) || 0;
+        const keluar = Number(row.keluar) || 0;
+        saldoBerjalan = saldoBerjalan + masuk - keluar;
+        totalMasuk += masuk;
+        totalKeluar += keluar;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="text-center">${row.no || ""}</td>
+          <td class="text-center">${row.tanggal || ""}</td>
+          <td>${row.uraian || ""}</td>
+          <td class="text-right text-masuk">${formatAngka(masuk)}</td>
+          <td class="text-right text-keluar">${formatAngka(keluar)}</td>
+          <td class="text-right text-sisa">${formatAngka(saldoBerjalan)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("valSaldoAwal").textContent = formatRupiah(lembar.saldo_awal || 0);
+      document.getElementById("valTotalMasuk").textContent = formatRupiah(totalMasuk);
+      document.getElementById("valTotalKeluar").textContent = formatRupiah(totalKeluar);
+      document.getElementById("valSaldoAkhir").textContent = formatRupiah(saldoBerjalan);
+
+      document.getElementById("footMasuk").textContent = formatAngka(totalMasuk) || "0";
+      document.getElementById("footKeluar").textContent = formatAngka(totalKeluar) || "0";
+      document.getElementById("footSisa").textContent = formatAngka(saldoBerjalan) || "0";
+    }
+
+    function hitungStatusJadwal(tanggalIso) {
+      if (!tanggalIso) return { label: "Terjadwal", kelas: "badge-terjadwal", isToday: false };
+      const now = dapatkanWaktuWIB();
+      const todayStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, '0') + "-" + String(now.getDate()).padStart(2, '0');
+
+      if (tanggalIso === todayStr) {
+        return { label: "Hari Ini", kelas: "badge-hari-ini", isToday: true };
+      } else if (tanggalIso < todayStr) {
+        return { label: "Selesai", kelas: "badge-selesai", isToday: false };
+      } else {
+        return { label: "Terjadwal", kelas: "badge-terjadwal", isToday: false };
+      }
+    }
+
+    function renderTabelJadwal(jadwalData) {
+      const tbody = document.getElementById("isiTabel");
+      tbody.innerHTML = "";
+
+      (jadwalData.jadwal || []).forEach((row, idx) => {
+        const status = hitungStatusJadwal(row.tanggal_iso);
+        const tr = document.createElement("tr");
+        if (status.isToday) tr.classList.add("row-hari-ini");
+
+        tr.innerHTML = `
+          <td class="text-center"><strong>${row.hari_ke || (idx + 1)}</strong></td>
+          <td class="text-center">${row.tanggal || ""}</td>
+          <td><strong>${row.penceramah || "-"}</strong></td>
+          <td>${row.tema || "-"}</td>
+          <td class="text-center"><span class="badge-status ${status.kelas}">${status.label}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    function filterTabel() {
+      const keyword = document.getElementById("cariInput").value.toLowerCase();
+      const rows = document.querySelectorAll("#isiTabel tr");
+      rows.forEach((tr) => {
+        const text = tr.textContent.toLowerCase();
+        tr.style.display = text.includes(keyword) ? "" : "none";
+      });
+    }
+
+    function bagikanWhatsApp() {
+      const judulLaporan = document.getElementById("judulPeriode")?.textContent || "Laporan Keuangan Ramadhan Masjid";
+      const urlHalaman = window.location.href;
+      const pesan = `Portal Transparansi Ramadhan — Masjid Jamie Al-Istiqomah (Kp. Karangiyuh, Rajamandala, Rajapolah)Lihat informasi dan rincian selengkapnya melalui tautan berikut:\n${urlHalaman}`;
+      const urlWA = `https://wa.me/?text=${encodeURIComponent(pesan)}`;
+      window.open(urlWA, '_blank');
+    }
+
+    async function unduhGambar() {
+      if (typeof html2canvas === 'undefined') {
+        alert("Fitur Unduh Gambar sedang disiapkan, silakan coba beberapa detik lagi.");
+        return;
+      }
+      const target = tabAktif === 'info' ? document.getElementById('areaReadme') : document.getElementById('areaCapture');
+      elToast.classList.remove('toast-sembunyi');
+      elSpinner.style.display = 'block';
+      elTeks.textContent = "Sedang memproses gambar laporan...";
+      try {
+        const canvas = await html2canvas(target, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff"
+        });
+        const judulBersih = (document.getElementById("judulPeriode")?.textContent || tabAktif)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '');
+        const link = document.createElement('a');
+        link.download = `ramadhan-al-istiqomah-${judulBersih}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        elSpinner.style.display = 'none';
+        elTeks.textContent = "✅ Gambar berhasil diunduh";
+      } catch (err) {
+        console.error("Gagal membuat gambar:", err);
+        elSpinner.style.display = 'none';
+        elTeks.textContent = "❌ Gagal mengunduh gambar";
+      }
+      setTimeout(() => { elToast.classList.add('toast-sembunyi'); }, 2500);
+    }
+
+    let sisaDetik = 12;
+    const elDetik = document.getElementById('hitung-detik');
+    const elToast = document.getElementById('toast-loading');
+    const elTeks = document.getElementById('toast-teks');
+    const elSpinner = document.getElementById('toast-spinner');
+
+    const timerLoading = setInterval(() => {
+      sisaDetik--;
+      if (sisaDetik > 0) {
+        if (elDetik) elDetik.textContent = sisaDetik;
+      } else {
+        if (elTeks) elTeks.textContent = "Sedang menyinkronkan data Ramadhan, mohon tunggu sebentar...";
+        clearInterval(timerLoading);
+      }
+    }, 1000);
+
+    function selesaiLoading() {
+      clearInterval(timerLoading);
+      if (elSpinner) elSpinner.style.display = 'none';
+      if (elTeks) elTeks.innerHTML = "✅ Data laporan Ramadhan berhasil dimuat";
+      setTimeout(() => {
+        if (elToast) elToast.classList.add('toast-sembunyi');
+      }, 2000);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const elTglCetak = document.getElementById("tglCetak");
+      if (elTglCetak) {
+        elTglCetak.textContent = new Date().toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+      }
+    });
+
+    window.addEventListener("resize", aturVisibilitasKartuSholatHP);
+
+    window.onload = function () {
+      aturVisibilitasKartuSholatHP();
+      ambilJadwalSholatOtomatis();
+      setInterval(perbaruiTampilanSholat, 15000);
+      muatDataJSON();
+    };
+    // Logika Geser (Drag) & Menempel Otomatis ke Sisi Layar (Magnetic Edge Snap)
+    (function initDraggableFab() {
+      const fab = document.getElementById('fabSaran');
+      if (!fab) return;
+
+      let sedangGeser = false;
+      let pernahBergerak = false;
+      let startX = 0, startY = 0;
+      let awalLeft = 0, awalTop = 0;
+
+      function mulaiGeser(clientX, clientY) {
+        const rect = fab.getBoundingClientRect();
+        sedangGeser = true;
+        pernahBergerak = false;
+        startX = clientX;
+        startY = clientY;
+        awalLeft = rect.left;
+        awalTop = rect.top;
+
+        fab.style.right = 'auto';
+        fab.style.bottom = 'auto';
+        fab.style.left = awalLeft + 'px';
+        fab.style.top = awalTop + 'px';
+        fab.classList.add('dragging');
+      }
+
+      function prosesGeser(clientX, clientY) {
+        if (!sedangGeser) return;
+        const deltaX = clientX - startX;
+        const deltaY = clientY - startY;
+
+        if (Math.abs(deltaX) > 5 || Math.abs(deltaY) > 5) {
+          pernahBergerak = true;
+        }
+
+        const margin = 12;
+        const batasBawah = window.innerWidth <= 768 ? 74 : 16;
+        const maxLeft = window.innerWidth - fab.offsetWidth - margin;
+        const maxTop = window.innerHeight - fab.offsetHeight - batasBawah;
+
+        const targetLeft = Math.min(Math.max(margin, awalLeft + deltaX), maxLeft);
+        const targetTop = Math.min(Math.max(margin, awalTop + deltaY), maxTop);
+
+        fab.style.left = targetLeft + 'px';
+        fab.style.top = targetTop + 'px';
+      }
+
+      function selesaiGeser() {
+        if (!sedangGeser) return;
+        sedangGeser = false;
+        fab.classList.remove('dragging');
+
+        // Menempel otomatis ke sisi kiri atau kanan terdekat
+        const rect = fab.getBoundingClientRect();
+        const titikTengahTombol = rect.left + rect.width / 2;
+        const titikTengahLayar = window.innerWidth / 2;
+        const marginSisi = window.innerWidth <= 768 ? 14 : 24;
+
+        if (titikTengahTombol < titikTengahLayar) {
+          fab.style.left = marginSisi + 'px';
+        } else {
+          fab.style.left = (window.innerWidth - rect.width - marginSisi) + 'px';
+        }
+      }
+
+      // Kontrol Sentuhan Layar HP (Touch)
+      fab.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        mulaiGeser(t.clientX, t.clientY);
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!sedangGeser) return;
+        const t = e.touches[0];
+        prosesGeser(t.clientX, t.clientY);
+      }, { passive: true });
+
+      window.addEventListener('touchend', selesaiGeser);
+
+      // Kontrol Mouse (Laptop/Desktop)
+      fab.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        mulaiGeser(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!sedangGeser) return;
+        prosesGeser(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('mouseup', selesaiGeser);
+
+      // Mencegah link terbuka secara tidak sengaja jika baru selesai digeser
+      fab.addEventListener('click', (e) => {
+        if (pernahBergerak) {
+          e.preventDefault();
+          pernahBergerak = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

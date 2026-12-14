@@ -1,0 +1,27 @@
+[
+  {
+    "id": "kulsub-1",
+    "judul": "Lembar 1 (Hari ke-1 s.d. 5 Ramadhan)",
+    "file": "lembar-1.json"
+  },
+  {
+    "id": "kulsub-2",
+    "judul": "Lembar 2 (Hari ke-6 s.d. 10 Ramadhan)",
+    "file": "lembar-2.json"
+  },
+  {
+    "id": "kulsub-3",
+    "judul": "Lembar 3 (Hari ke-11 s.d. 15 Ramadhan)",
+    "file": "lembar-3.json"
+  },
+  {
+    "id": "kulsub-4",
+    "judul": "Lembar 4 (Hari ke-16 s.d. 20 Ramadhan)",
+    "file": "lembar-4.json"
+  },
+  {
+    "id": "kulsub-5",
+    "judul": "Lembar 5 (Hari ke-21 s.d. 25 Ramadhan)",
+    "file": "lembar-5.json"
+  }
+]

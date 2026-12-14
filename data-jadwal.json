@@ -1,0 +1,26 @@
+{
+  "periode": "1 s.d. 25 Ramadhan 1447 H",
+  "jadwal": [
+    {
+      "hari_ke": 1,
+      "tanggal": "Minggu, 01 Mar 2026",
+      "tanggal_iso": "2026-03-01",
+      "penceramah": "Ust. H. Ahmad Fauzi",
+      "tema": "Keutamaan Bulan Suci Ramadhan"
+    },
+    {
+      "hari_ke": 2,
+      "tanggal": "Senin, 02 Mar 2026",
+      "tanggal_iso": "2026-03-02",
+      "penceramah": "K.H. Mahmudin",
+      "tema": "Fiqih Puasa & Hal-hal yang Membatalkannya"
+    },
+    {
+      "hari_ke": 3,
+      "tanggal": "Selasa, 03 Mar 2026",
+      "tanggal_iso": "2026-03-03",
+      "penceramah": "Ust. Deden Hidayat",
+      "tema": "Menjaga Lisan di Bulan Ramadhan"
+    }
+  ]
+}
