@@ -32,21 +32,25 @@
 
     html, body {
       height: 100%;
+      width: 100%;
       background-color: #d1d7db;
       color: var(--text-main);
       overflow: hidden;
+      position: fixed;
+      inset: 0;
     }
 
-    /* Wadah Utama Full-Height seperti Aplikasi Chat */
     .chat-app {
       display: flex;
       flex-direction: column;
-      height: 100dvh;
+      height: 100%;
+      width: 100%;
       max-width: 780px;
       margin: 0 auto;
       background-color: var(--wa-bg);
       box-shadow: 0 0 25px rgba(0, 0, 0, 0.18);
       position: relative;
+      overflow: hidden;
     }
     /* =========================================================
        1. TOP BAR TETAP (PERSIS HEADER WHATSAPP)
@@ -383,8 +387,8 @@
       flex-shrink: 0;
       background-color: #f0f2f5;
       border-top: 1px solid #d1d7db;
-      padding: 7px 10px 9px 10px;
-      padding-bottom: calc(9px + env(safe-area-inset-bottom));
+      padding: 7px 10px 14px 10px;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom, 12px));
       z-index: 50;
     }
 
@@ -435,42 +439,37 @@
       align-items: center;
       gap: 6px;
       margin-bottom: 6px;
+      flex-wrap: nowrap;
     }
     .identity-label {
       font-size: 11px;
       font-weight: 700;
       color: #54656f;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .input-nama {
       flex: 1;
+      min-width: 0;
       background: #ffffff;
       border: 1px solid #d1d7db;
       border-radius: 16px;
-      padding: 4px 12px;
-      font-size: 12.5px;
+      padding: 4px 10px;
+      font-size: 12px;
       color: var(--text-main);
       outline: none;
-    }
-    .input-nama:focus {
-      border-color: #0f6b41;
-    }
-    .input-nama.admin-locked {
-      background: linear-gradient(90deg, #073621 0%, #0f5132 100%);
-      color: #f3e5ab;
-      font-weight: 700;
-      border-color: var(--wa-accent);
     }
     .btn-hamba {
       background: #ffffff;
       border: 1px solid #cbd5e1;
       color: #334155;
       font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
+      font-weight: 700;
+      padding: 4px 9px;
       border-radius: 16px;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn-hamba:hover { background: #e2e8f0; }
 
@@ -1137,6 +1136,30 @@
         if (!modeAksi) muatPesan(false);
       }, 25000);
     });
+        // 1. Sesuaikan tinggi wadah chat secara presisi saat keyboard HP muncul/tutup
+    if (window.visualViewport) {
+      const sesuaikanLayar = () => {
+        const app = document.querySelector(".chat-app");
+        if (app) {
+          app.style.height = window.visualViewport.height + "px";
+          gulirKeBawah();
+        }
+      };
+      window.visualViewport.addEventListener("resize", sesuaikanLayar);
+      window.visualViewport.addEventListener("scroll", sesuaikanLayar);
+    }
+
+    // 2. Pastikan pemuatan pesan berjalan saat halaman terbuka
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", async () => {
+        perbaruiTampilanAdmin();
+        await muatPesan(false);
+        gulirKeBawah();
+      });
+    } else {
+      perbaruiTampilanAdmin();
+      muatPesan(false).then(gulirKeBawah);
+    }
   </script>
 </body>
 </html>
