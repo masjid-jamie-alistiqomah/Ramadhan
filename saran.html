@@ -219,7 +219,7 @@
       flex-direction: column;
       max-width: 84%;
       position: relative;
-      animation: munculPesan 0.22s ease-out;
+      animation: munculPesan 0.2s ease-out;
     }
 
     @keyframes munculPesan {
@@ -229,6 +229,7 @@
 
     .msg-row.jamaah { align-self: flex-start; }
     .msg-row.pengurus { align-self: flex-end; }
+    .msg-row.is-sending { opacity: 0.78; }
 
     .bubble {
       padding: 7px 11px 6px 11px;
@@ -381,6 +382,15 @@
       font-style: italic;
       font-size: 10px;
       color: #6b7280;
+    }
+
+    .status-tick {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .status-tick.sent {
+      color: #0284c7;
     }
 
     /* =========================================================
@@ -679,6 +689,8 @@
     let isAdmin = Boolean(adminPin);
     let daftarPesan = [];
     let modeAksi = null;
+    let sedangMengirim = false;
+    let sedangMemuat = false;
 
     function tampilkanToast(teks) {
       const el = document.getElementById("toastChat");
@@ -757,7 +769,7 @@
         const isHambaAllah = !isPengurus && namaTampil.toLowerCase() === "hamba allah";
 
         const row = document.createElement("div");
-        row.className = `msg-row ${isPengurus ? "pengurus" : "jamaah"}`;
+        row.className = `msg-row ${isPengurus ? "pengurus" : "jamaah"} ${item._pending ? "is-sending" : ""}`;
 
         let quoteHTML = "";
         if (item.reply_to_nama || item.reply_to_teks) {
@@ -770,13 +782,19 @@
         }
 
         let aksiHTML = "";
-        if (milikSaya || (isPengurus && isAdmin)) {
-          aksiHTML += `<button type="button" class="btn-msg-action edit" onclick="mulaiEdit('${escapeHTML(item.id)}')">✏️ Edit</button>`;
+        if (!item._pending) {
+          if (milikSaya || (isPengurus && isAdmin)) {
+            aksiHTML += `<button type="button" class="btn-msg-action edit" onclick="mulaiEdit('${escapeHTML(item.id)}')">✏️ Edit</button>`;
+          }
+          if (isAdmin) {
+            aksiHTML += `<button type="button" class="btn-msg-action reply" onclick="mulaiBalas('${escapeHTML(item.id)}')">↩️ Balas</button>`;
+            aksiHTML += `<button type="button" class="btn-msg-action delete" onclick="hapusPesan('${escapeHTML(item.id)}')">🗑️ Hapus</button>`;
+          }
         }
-        if (isAdmin) {
-          aksiHTML += `<button type="button" class="btn-msg-action reply" onclick="mulaiBalas('${escapeHTML(item.id)}')">↩️ Balas</button>`;
-          aksiHTML += `<button type="button" class="btn-msg-action delete" onclick="hapusPesan('${escapeHTML(item.id)}')">🗑️ Hapus</button>`;
-        }
+
+        const statusTick = item._pending
+          ? `<span class="status-tick" title="Mengirim...">🕒</span>`
+          : `<span class="status-tick sent" title="Terkirim">✓✓</span>`;
 
         row.innerHTML = `
           <div class="bubble">
@@ -791,6 +809,7 @@
               <div class="msg-meta">
                 ${item.diedit ? `<span class="edited-tag">diedit</span>` : ""}
                 <span>${formatJamMenit(item.waktu)}</span>
+                ${statusTick}
               </div>
             </div>
           </div>
@@ -853,21 +872,38 @@
     }
 
     async function muatPesan(tampilkanNotif = false) {
+      if (sedangMemuat || sedangMengirim) return;
+      sedangMemuat = true;
+
       try {
         const res = await fetch(SCRIPT_URL + "?action=read&t=" + Date.now());
         const json = await res.json();
-        if (json && json.status === "ok") {
-          daftarPesan = json.data || [];
+        if (json && json.status === "ok" && !sedangMengirim) {
+          // Gabungkan dengan pesan pending lokal jika masih ada yang sedang dikirim
+          const pendingLokal = daftarPesan.filter(p => p._pending);
+          const serverData = json.data || [];
+          const serverIds = new Set(serverData.map(item => String(item.id)));
+
+          const sisaPending = pendingLokal.filter(p => !serverIds.has(String(p.id)));
+          daftarPesan = [...serverData, ...sisaPending];
+
           renderChat();
           if (tampilkanNotif) tampilkanToast("✅ Obrolan diperbarui");
         }
       } catch (err) {
         console.error("Gagal memuat pesan:", err);
         if (tampilkanNotif) tampilkanToast("❌ Gagal memuat obrolan");
+      } finally {
+        sedangMemuat = false;
       }
     }
 
+    // =========================================================================
+    // PENGIRIMAN INSTAN (OPTIMISTIC UI - LANGSUNG TAMPIL 0 DETIK TUNGGU)
+    // =========================================================================
     async function kirimPesan() {
+      if (sedangMengirim) return;
+
       const inputPesan = document.getElementById("inputPesan");
       const inputNama = document.getElementById("inputNama");
       const btnKirim = document.getElementById("btnKirim");
@@ -878,39 +914,107 @@
         return;
       }
 
+      // Kunci pengiriman seketika di milidetik ke-0
+      sedangMengirim = true;
+      btnKirim.disabled = true;
+
       const namaPengirim = isAdmin ? "Pengurus Masjid" : (inputNama.value.trim() || "Hamba Allah");
       if (!isAdmin) {
         localStorage.setItem("masjid_nama_terakhir", namaPengirim);
       }
 
-      btnKirim.disabled = true;
+      const aksiSekarang = modeAksi ? { ...modeAksi } : null;
+      let payload;
 
-      let payload = {
+      if (aksiSekarang && aksiSekarang.tipe === "edit") {
+        payload = {
+          action: "edit",
+          id: aksiSekarang.id,
+          pesan: teksPesan,
+          device_id: DEVICE_ID,
+          admin_pin: isAdmin ? adminPin : ""
+        };
+
+        // 1. Update tampilan lokal seketika (Optimistic Edit)
+        const idx = daftarPesan.findIndex(p => String(p.id) === String(aksiSekarang.id));
+        const teksLama = idx !== -1 ? daftarPesan[idx].pesan : "";
+        const statusEditLama = idx !== -1 ? daftarPesan[idx].diedit : false;
+
+        if (idx !== -1) {
+          daftarPesan[idx].pesan = teksPesan;
+          daftarPesan[idx].diedit = true;
+          daftarPesan[idx]._pending = true;
+        }
+
+        batalAksi();
+        renderChat();
+
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+          const json = await res.json();
+          if (json && json.status === "ok") {
+            if (idx !== -1) daftarPesan[idx]._pending = false;
+            renderChat();
+            tampilkanToast("✅ Pesan berhasil diedit");
+          } else {
+            // Kembalikan teks lama jika ditolak server
+            if (idx !== -1) {
+              daftarPesan[idx].pesan = teksLama;
+              daftarPesan[idx].diedit = statusEditLama;
+              daftarPesan[idx]._pending = false;
+            }
+            renderChat();
+            tampilkanToast("❌ " + (json?.message || "Gagal mengedit pesan"));
+          }
+        } catch (err) {
+          if (idx !== -1) {
+            daftarPesan[idx].pesan = teksLama;
+            daftarPesan[idx].diedit = statusEditLama;
+            daftarPesan[idx]._pending = false;
+          }
+          renderChat();
+          tampilkanToast("❌ Koneksi bermasalah, coba lagi");
+        } finally {
+          sedangMengirim = false;
+          btnKirim.disabled = false;
+        }
+        return;
+      }
+
+      // Mode Kirim Pesan Baru (Create / Reply)
+      const msgId = "msg_" + Date.now() + "_" + Math.random().toString(36).substring(2, 7);
+      const waktuSekarang = new Date().toISOString();
+
+      payload = {
         action: "create",
-        id: "msg_" + Date.now() + "_" + Math.random().toString(36).substring(2, 6),
-        waktu: new Date().toISOString(),
+        id: msgId,
+        waktu: waktuSekarang,
         nama: namaPengirim,
         peran: isAdmin ? "pengurus" : "jamaah",
         pesan: teksPesan,
         device_id: DEVICE_ID,
         admin_pin: isAdmin ? adminPin : "",
-        reply_to_nama: "",
-        reply_to_teks: ""
+        reply_to_nama: aksiSekarang && aksiSekarang.tipe === "reply" ? aksiSekarang.nama : "",
+        reply_to_teks: aksiSekarang && aksiSekarang.tipe === "reply" ? aksiSekarang.teks : ""
       };
 
-      if (modeAksi && modeAksi.tipe === "reply") {
-        payload.reply_to_nama = modeAksi.nama;
-        payload.reply_to_teks = modeAksi.teks;
-      } else if (modeAksi && modeAksi.tipe === "edit") {
-        payload = {
-          action: "edit",
-          id: modeAksi.id,
-          pesan: teksPesan,
-          device_id: DEVICE_ID,
-          admin_pin: isAdmin ? adminPin : ""
-        };
-      }
+      // 1. Langsung tampilkan gelembung pesan di layar seketika (0 detik tunggu)
+      const pesanOptimistik = {
+        ...payload,
+        diedit: false,
+        _pending: true
+      };
+      daftarPesan.push(pesanOptimistik);
 
+      // Langsung bersihkan kotak ketik & gulir ke bawah
+      batalAksi();
+      renderChat();
+      gulirKeBawah();
+
+      // 2. Kirim ke Google Apps Script di latar belakang tanpa memblokir layar
       try {
         const res = await fetch(SCRIPT_URL, {
           method: "POST",
@@ -918,18 +1022,24 @@
         });
         const json = await res.json();
         if (json && json.status === "ok") {
-          const aksiSelesai = payload.action;
-          batalAksi();
-          await muatPesan(false);
-          if (aksiSelesai !== "edit") gulirKeBawah();
-          tampilkanToast(aksiSelesai === "edit" ? "✅ Pesan berhasil diedit" : "✅ Pesan terkirim");
+          const targetIdx = daftarPesan.findIndex(p => p.id === msgId);
+          if (targetIdx !== -1) {
+            daftarPesan[targetIdx]._pending = false;
+          }
+          renderChat();
         } else {
+          // Hapus gelembung sementara jika server menolak
+          daftarPesan = daftarPesan.filter(p => p.id !== msgId);
+          renderChat();
           tampilkanToast("❌ " + (json?.message || "Gagal mengirim pesan"));
         }
       } catch (err) {
         console.error("Error kirim:", err);
-        tampilkanToast("❌ Koneksi bermasalah, coba lagi");
+        daftarPesan = daftarPesan.filter(p => p.id !== msgId);
+        renderChat();
+        tampilkanToast("❌ Gagal terhubung ke server, pesan dibatalkan");
       } finally {
+        sedangMengirim = false;
         btnKirim.disabled = false;
       }
     }
@@ -937,6 +1047,11 @@
     async function hapusPesan(idPesan) {
       if (!isAdmin) return;
       if (!confirm("Hapus pesan ini secara permanen dari forum?")) return;
+
+      // Hapus seketika di tampilan (Optimistic Delete)
+      const cadanganPesan = [...daftarPesan];
+      daftarPesan = daftarPesan.filter(p => String(p.id) !== String(idPesan));
+      renderChat();
 
       try {
         const res = await fetch(SCRIPT_URL, {
@@ -949,12 +1064,15 @@
         });
         const json = await res.json();
         if (json && json.status === "ok") {
-          await muatPesan(false);
           tampilkanToast("🗑️ Pesan dihapus");
         } else {
+          daftarPesan = cadanganPesan;
+          renderChat();
           tampilkanToast("❌ " + (json?.message || "PIN Pengurus tidak valid"));
         }
       } catch (err) {
+        daftarPesan = cadanganPesan;
+        renderChat();
         tampilkanToast("❌ Gagal menghapus pesan");
       }
     }
@@ -1041,7 +1159,7 @@
       gulirKeBawah();
 
       setInterval(() => {
-        if (!modeAksi) muatPesan(false);
+        if (!modeAksi && !sedangMengirim) muatPesan(false);
       }, 25000);
     });
 
