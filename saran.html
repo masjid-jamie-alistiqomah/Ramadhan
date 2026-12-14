@@ -287,7 +287,7 @@
       color: #0f5132;
     }
 
-    .sender-name.hamba-allah {
+    .sender-name.hamba-Alloh {
       color: #6b7280;
       font-style: italic;
     }
@@ -624,7 +624,7 @@
 
     <main class="chat-body" id="chatBody">
       <div class="forum-notice-box">
-        🔒 <strong>Forum Terbuka Masjid Jamie Al-Istiqomah</strong> — Wadah resmi bagi jamaah &amp; warga untuk menyampaikan saran, masukan, serta pertanyaan seputar laporan keuangan dan kegiatan masjid. Gunakan bahasa yang santun dan membangun. Anda bebas menulis menggunakan nama sendiri atau sebagai <strong>Hamba Allah</strong>.
+        🔒 <strong>Forum Terbuka Masjid Jamie Al-Istiqomah</strong> — Wadah resmi bagi jamaah &amp; warga untuk menyampaikan saran, masukan, serta pertanyaan seputar laporan keuangan dan kegiatan masjid. Gunakan bahasa yang santun dan membangun. Anda bebas menulis menggunakan nama sendiri atau sebagai <strong>Hamba Alloh</strong>.
       </div>
 
       <div id="chatMessages" style="display: flex; flex-direction: column; gap: 10px;">
@@ -643,8 +643,8 @@
 
       <div class="identity-bar">
         <span class="identity-label">Pengirim:</span>
-        <input type="text" id="inputNama" class="input-nama" placeholder="Nama Anda (atau Hamba Allah)" maxlength="40">
-        <button type="button" class="btn-hamba" id="btnHambaAllah" onclick="setHambaAllah()">Hamba Allah</button>
+        <input type="text" id="inputNama" class="input-nama" placeholder="Nama Anda (atau Hamba Alloh)" maxlength="40">
+        <button type="button" class="btn-hamba" id="btnHambaAlloh" onclick="setHambaAlloh()">Hamba Alloh</button>
       </div>
 
       <div class="compose-row">
@@ -713,12 +713,12 @@
       el.style.height = Math.min(el.scrollHeight, 110) + "px";
     }
 
-    function setHambaAllah() {
+    function setHambaAlloh() {
       if (isAdmin) return;
       const inputNama = document.getElementById("inputNama");
-      inputNama.value = "Hamba Allah";
-      localStorage.setItem("masjid_nama_terakhir", "Hamba Allah");
-      tampilkanToast("Nama diatur ke Hamba Allah");
+      inputNama.value = "Hamba Alloh";
+      localStorage.setItem("masjid_nama_terakhir", "Hamba Alloh");
+      tampilkanToast("Nama diatur ke Hamba Alloh");
     }
 
     function formatTanggalDivider(isoStr) {
@@ -765,8 +765,8 @@
 
         const isPengurus = item.peran === "pengurus";
         const milikSaya = !isPengurus && item.device_id === DEVICE_ID;
-        const namaTampil = isPengurus ? "Pengurus Masjid" : (item.nama || "Hamba Allah");
-        const isHambaAllah = !isPengurus && namaTampil.toLowerCase() === "hamba allah";
+        const namaTampil = isPengurus ? "Pengurus Masjid" : (item.nama || "Hamba Alloh");
+        const isHambaAlloh = !isPengurus && namaTampil.toLowerCase() === "hamba Alloh";
 
         const row = document.createElement("div");
         row.className = `msg-row ${isPengurus ? "pengurus" : "jamaah"} ${item._pending ? "is-sending" : ""}`;
@@ -799,7 +799,7 @@
         row.innerHTML = `
           <div class="bubble">
             <div class="sender-bar">
-              <span class="sender-name ${isHambaAllah ? "hamba-allah" : ""}">${escapeHTML(namaTampil)}</span>
+              <span class="sender-name ${isHambaAlloh ? "hamba-Alloh" : ""}">${escapeHTML(namaTampil)}</span>
               ${isPengurus ? `<span class="badge-pengurus">✓ Resmi</span>` : ""}
             </div>
             ${quoteHTML}
@@ -830,7 +830,7 @@
       modeAksi = {
         tipe: "reply",
         id: target.id,
-        nama: target.peran === "pengurus" ? "Pengurus Masjid" : (target.nama || "Hamba Allah"),
+        nama: target.peran === "pengurus" ? "Pengurus Masjid" : (target.nama || "Hamba Alloh"),
         teks: target.pesan
       };
 
@@ -918,7 +918,7 @@
       sedangMengirim = true;
       btnKirim.disabled = true;
 
-      const namaPengirim = isAdmin ? "Pengurus Masjid" : (inputNama.value.trim() || "Hamba Allah");
+      const namaPengirim = isAdmin ? "Pengurus Masjid" : (inputNama.value.trim() || "Hamba Alloh");
       if (!isAdmin) {
         localStorage.setItem("masjid_nama_terakhir", namaPengirim);
       }
@@ -1128,7 +1128,7 @@
     function perbaruiTampilanAdmin() {
       const btnLock = document.getElementById("btnAdminLock");
       const inputNama = document.getElementById("inputNama");
-      const btnHamba = document.getElementById("btnHambaAllah");
+      const btnHamba = document.getElementById("btnHambaAlloh");
       const subtitle = document.getElementById("headerSubtitle");
       const inputPesan = document.getElementById("inputPesan");
 
