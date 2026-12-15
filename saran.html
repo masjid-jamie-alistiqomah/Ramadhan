@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
-  <title>Forum Masjid Al-Istiqomah — Aspirasi & Tanya Jawab</title>
-  <meta name="description" content="Forum diskusi terbuka jamaah dan pengurus Masjid Jamie Al-Istiqomah Kp. Karangiyuh, Desa Rajamandala, Rajapolah, Tasikmalaya.">
+  <title>Forum Ramadhan Masjid Al-Istiqomah — Aspirasi & Tanya Jawab</title>
+  <meta name="description" content="Forum diskusi terbuka jamaah dan panitia ramadhan Masjid Jamie Al-Istiqomah Kp. Karangiyuh, Desa Rajamandala, Rajapolah, Tasikmalaya.">
   <link rel="icon" href="favicon.png" type="image/png">
   <style>
     :root {
@@ -613,7 +613,7 @@
             <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
           </svg>
         </button>
-        <button type="button" class="btn-icon-header" id="btnAdminLock" onclick="bukaModalAdmin()" title="Mode Pengurus Masjid">
+        <button type="button" class="btn-icon-header" id="btnAdminLock" onclick="bukaModalAdmin()" title="Mode Panitia Ramadhan">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -624,7 +624,7 @@
 
     <main class="chat-body" id="chatBody">
       <div class="forum-notice-box">
-        🔒 <strong>Forum Terbuka Masjid Jamie Al-Istiqomah</strong> — Wadah resmi bagi jamaah &amp; warga untuk menyampaikan saran, masukan, serta pertanyaan seputar laporan keuangan dan kegiatan masjid. Gunakan bahasa yang santun dan membangun. Anda bebas menulis menggunakan nama sendiri atau sebagai <strong>Hamba Alloh</strong>.
+        🔒 <strong>Forum Terbuka Ramadhan Masjid Jamie Al-Istiqomah</strong> — Wadah resmi bagi jamaah &amp; warga untuk menyampaikan saran, masukan, serta pertanyaan seputar laporan keuangan dan kegiatan ibadah selama bulan suci Ramadhan. Gunakan bahasa yang santun dan membangun. Anda bebas menulis menggunakan nama sendiri atau sebagai <strong>Hamba Alloh</strong>.
       </div>
 
       <div id="chatMessages" style="display: flex; flex-direction: column; gap: 10px;">
@@ -660,8 +660,8 @@
 
   <div class="modal-overlay" id="modalAdmin">
     <div class="modal-box">
-      <h3>🔐 Mode Pengurus Masjid</h3>
-      <p>Masukkan PIN Pengurus untuk membalas atas nama Pengurus Masjid atau menghapus pesan yang tidak pantas.</p>
+      <h3>🔐 Mode Panitia Ramadhan</h3>
+      <p>Masukkan PIN Pengurus untuk membalas atas nama Panitia Ramadhan atau menghapus pesan yang tidak pantas.</p>
       <input type="password" id="inputPinAdmin" class="input-pin" placeholder="••••••" maxlength="20" onkeydown="if(event.key==='Enter') verifikasiAdmin()">
       <div class="modal-btns">
         <button type="button" class="btn-batal" onclick="tutupModalAdmin()">Batal</button>
@@ -765,7 +765,7 @@
 
         const isPengurus = item.peran === "pengurus";
         const milikSaya = !isPengurus && item.device_id === DEVICE_ID;
-        const namaTampil = isPengurus ? "Pengurus Masjid" : (item.nama || "Hamba Alloh");
+        const namaTampil = isPengurus ? "Panitia Ramadhan" : (item.nama || "Hamba Alloh");
         const isHambaAlloh = !isPengurus && namaTampil.toLowerCase() === "hamba Alloh";
 
         const row = document.createElement("div");
@@ -830,7 +830,7 @@
       modeAksi = {
         tipe: "reply",
         id: target.id,
-        nama: target.peran === "pengurus" ? "Pengurus Masjid" : (target.nama || "Hamba Alloh"),
+        nama: target.peran === "pengurus" ? "Panitia Ramadhan" : (target.nama || "Hamba Alloh"),
         teks: target.pesan
       };
 
@@ -918,7 +918,7 @@
       sedangMengirim = true;
       btnKirim.disabled = true;
 
-      const namaPengirim = isAdmin ? "Pengurus Masjid" : (inputNama.value.trim() || "Hamba Alloh");
+      const namaPengirim = isAdmin ? "Panitia Ramadhan" : (inputNama.value.trim() || "Hamba Alloh");
       if (!isAdmin) {
         localStorage.setItem("masjid_nama_terakhir", namaPengirim);
       }
@@ -1079,7 +1079,7 @@
 
     function bukaModalAdmin() {
       if (isAdmin) {
-        if (confirm("Keluar dari Mode Pengurus Masjid?")) {
+        if (confirm("Keluar dari Mode Panitia Ramadhan?")) {
           isAdmin = false;
           adminPin = "";
           sessionStorage.removeItem("masjid_admin_pin");
@@ -1116,7 +1116,7 @@
           tutupModalAdmin();
           perbaruiTampilanAdmin();
           renderChat();
-          tampilkanToast("🔐 Mode Pengurus Masjid Aktif");
+          tampilkanToast("🔐 Mode Panitia Ramadhan Aktif");
         } else {
           tampilkanToast("❌ PIN Pengurus salah");
         }
@@ -1135,15 +1135,15 @@
       if (isAdmin) {
         btnLock.classList.add("admin-active");
         btnLock.title = "Mode Pengurus Aktif (Klik untuk keluar)";
-        inputNama.value = "Pengurus Masjid";
+        inputNama.value = "Panitia Ramadhan";
         inputNama.readOnly = true;
         inputNama.classList.add("admin-locked");
         btnHamba.style.display = "none";
         subtitle.textContent = "🔐 Mode Pengurus Aktif — Balas & Moderasi Pesan";
-        inputPesan.placeholder = "Tulis tanggapan resmi sebagai Pengurus Masjid...";
+        inputPesan.placeholder = "Tulis tanggapan resmi sebagai Panitia Ramadhan...";
       } else {
         btnLock.classList.remove("admin-active");
-        btnLock.title = "Masuk sebagai Pengurus Masjid";
+        btnLock.title = "Masuk sebagai Panitia Ramadhan";
         inputNama.readOnly = false;
         inputNama.classList.remove("admin-locked");
         inputNama.value = localStorage.getItem("masjid_nama_terakhir") || "";

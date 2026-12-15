@@ -187,7 +187,7 @@
         display: flex;
         align-items: stretch;
         width: 100%;
-        height: 44px;
+        height: clamp(42px, 10vw, 56px);
         background: #14171a;
         border-radius: 10px;
         border: 2px solid #374151;
@@ -229,25 +229,25 @@
         box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.95), inset 0 -2px 6px rgba(0, 0, 0, 0.9);
       }
 
-      /* Kisi-kisi titik lampu LED mati (Dot-Matrix Grid) di latar hitam */
+      /* Kisi-kisi titik lampu LED tajam (Dot-Matrix Grid) di latar hitam */
       .led-dot-grid {
         position: absolute;
         inset: 0;
         background-image: radial-gradient(
           circle,
-          rgba(255, 255, 255, 0.06) 1.3px,
-          #050505 1.5px
+          transparent 1.1px,
+          #030303 1.35px
         );
-        background-size: 3.5px 3.5px;
+        background-size: 3px 3px;
         pointer-events: none;
         z-index: 3;
       }
 
-      /* Pembagi Zona Warna: 1/3 Awal Hijau, 2/3 Sisanya Merah */
+      /* Pembagi Zona Warna: 1/3 Awal Hijau, 2/3 Sisanya Merah (Warna Tajam) */
       .led-color-mask {
         position: absolute;
         inset: 0;
-        background: linear-gradient(90deg, #22ff55 0%, #22ff55 33.33%, #ff2a2a 33.33%, #ff2a2a 100%);
+        background: linear-gradient(90deg, #00ff33 0%, #00ff33 33.333%, #ff1e1e 33.333%, #ff1e1e 100%);
         mix-blend-mode: multiply;
         pointer-events: none;
         z-index: 2;
@@ -258,9 +258,9 @@
         position: absolute;
         top: 0;
         bottom: 0;
-        left: 33.33%;
+        left: 33.333%;
         width: 1px;
-        background: rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.12);
         z-index: 4;
         pointer-events: none;
       }
@@ -273,17 +273,18 @@
         position: relative;
         z-index: 1;
       }
-      /* Teks Berjalan tanpa glow berlebihan agar bintik LED terlihat jelas */
+      /* Teks Berjalan tebal, tinggi, dan tajam seperti di portal utama */
       .marquee-item {
         display: inline-flex;
         align-items: center;
         padding-right: 48px;
         font-family: 'Silkscreen', monospace;
-        font-size: 27px;
+        font-size: clamp(23px, 6.2vw, 36px);
         line-height: 1;
         font-weight: 700;
-        letter-spacing: 2px;
+        letter-spacing: -0.5px;
         color: #ffffff;
+        transform: scaleY(1.38);
         text-shadow: none;
         white-space: nowrap;
         text-transform: uppercase;
