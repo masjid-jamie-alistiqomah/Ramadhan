@@ -49,7 +49,7 @@ Untuk mewujudkan transparansi dua arah selama bulan suci, portal ini dilengkapi 
 ## 📂 Struktur Repositori Sistem
 ```text
 Ramadhan/
-├── index.html              # Antarmuka utama portal web Ramadhan (4 menu navigasi & jam LED)
+├── index.html              # Antarmuka utama portal web Ramadhan (4 menu navigasi, jam LED & tombol saran)
 ├── saran.html              # Antarmuka halaman Forum Terbuka Ramadhan (Ruang Aspirasi & Tanya Jawab)
 ├── README.md               # Dokumentasi resmi Portal Transparansi Keuangan Ramadhan 1448 H
 ├── banner-masjid.webp      # Banner utama header portal versi desktop
@@ -57,7 +57,9 @@ Ramadhan/
 ├── favicon.png             # Ikon tab browser (favicon) portal masjid
 ├── data-jadwal.json        # Data jadwal waktu sholat & daftar penceramah Kuliah Subuh
 ├── data-kulsub/            # Direktori arsip Kas Kuliah Subuh (daftar.json & lembar-X.json)
-└── data-santunan/          # Direktori arsip Dana Santunan Ramadhan (daftar.json & santunan-X.json)
+├── data-santunan/          # Direktori arsip Dana Santunan Ramadhan (daftar.json & santunan-X.json)
+└── assets/                 # Direktori aset media statis portal
+    └── gambar/             # Koleksi gambar laporan PNG siap unduh (kulsub_lembar-X.png, jadwal_ceramah.png, santunan_lembar-X.png)
 ```
 
 ---
