@@ -11,8 +11,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@400..900&display=swap" rel="stylesheet">
-  <!-- CDN html2canvas yang sudah diperbaiki -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
   <style>
     :root {
       --primary: #0f5132;
@@ -537,7 +535,7 @@
       right: 16px;
       bottom: 80px;
       z-index: 999;
-      display: none; /* Otomatis muncul hanya di Tab 4 */
+      display: inline-flex; 
       align-items: center;
       gap: 9px;
       padding: 11px 18px;
@@ -1066,30 +1064,31 @@
       if (tabAktif !== 'kulsub') inisialisasi();
     }
 
-    function pindahTab(namaTab, elemenBtn) {
-      tabAktif = namaTab;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      if (elemenBtn) elemenBtn.classList.add('active');
+function pindahTab(namaTab, elemenBtn) {
+  tabAktif = namaTab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (elemenBtn) elemenBtn.classList.add('active');
+  aturVisibilitasKartuSholatHP();
 
-      aturVisibilitasKartuSholatHP();
+  const areaKeuangan = document.getElementById('areaKeuangan');
+  const areaReadme = document.getElementById('areaReadme');
+  const fabSaran = document.getElementById('fabSaran');
 
-      const areaKeuangan = document.getElementById('areaKeuangan');
-      const areaReadme = document.getElementById('areaReadme');
-      const fabSaran = document.getElementById('fabSaran');
+  // Pastikan tombol Saran selalu tampil di semua tab
+  if (fabSaran) fabSaran.style.display = 'inline-flex';
 
-      if (namaTab === 'info') {
-        areaKeuangan.style.display = 'none';
-        areaReadme.style.display = 'block';
-        if (fabSaran) fabSaran.style.display = 'inline-flex';
-        muatReadme();
-      } else {
-        areaKeuangan.style.display = 'block';
-        areaReadme.style.display = 'none';
-        if (fabSaran) fabSaran.style.display = 'none';
-        inisialisasi();
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  if (namaTab === 'info') {
+    areaKeuangan.style.display = 'none';
+    areaReadme.style.display = 'block';
+    muatReadme();
+  } else {
+    areaKeuangan.style.display = 'block';
+    areaReadme.style.display = 'none';
+    inisialisasi();
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
     async function muatReadme() {
       if (readmeDimuat) return;
@@ -1321,38 +1320,64 @@
       window.open(urlWA, '_blank');
     }
 
-    async function unduhGambar() {
-      if (typeof html2canvas === 'undefined') {
-        alert("Fitur Unduh Gambar sedang disiapkan, silakan coba beberapa detik lagi.");
-        return;
-      }
-      const target = tabAktif === 'info' ? document.getElementById('areaReadme') : document.getElementById('areaCapture');
-      elToast.classList.remove('toast-sembunyi');
-      elSpinner.style.display = 'block';
-      elTeks.textContent = "Sedang memproses gambar laporan...";
-      try {
-        const canvas = await html2canvas(target, {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: "#ffffff"
-        });
-        const judulBersih = (document.getElementById("judulPeriode")?.textContent || tabAktif)
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/(^-|-$)/g, '');
-        const link = document.createElement('a');
-        link.download = `ramadhan-al-istiqomah-${judulBersih}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        elSpinner.style.display = 'none';
-        elTeks.textContent = "✅ Gambar berhasil diunduh";
-      } catch (err) {
-        console.error("Gagal membuat gambar:", err);
-        elSpinner.style.display = 'none';
-        elTeks.textContent = "❌ Gagal mengunduh gambar";
-      }
-      setTimeout(() => { elToast.classList.add('toast-sembunyi'); }, 2500);
+async function unduhGambar() {
+  let namaFileGambar = "";
+
+  if (tabAktif === 'jadwal') {
+    namaFileGambar = "jadwal_ceramah.png";
+  } else if (tabAktif === 'kulsub' || tabAktif === 'santunan') {
+    const selectEl = document.getElementById("pilihLembar");
+    const idTerpilih = selectEl ? selectEl.value : "";
+    const daftarTab = cacheDaftar[tabAktif] || [];
+    const itemTerpilih = daftarTab.find(item => item.id === idTerpilih);
+
+    // Mengambil nama file dari daftar.json (contoh: "lembar-1.json" menjadi "lembar-1")
+    let namaLembar = "lembar-1";
+    if (itemTerpilih && itemTerpilih.file) {
+      namaLembar = itemTerpilih.file.replace(/\.json$/i, '');
+    } else if (idTerpilih) {
+      namaLembar = idTerpilih.replace(/^(kulsub|santunan)-/i, 'lembar-');
     }
+
+    namaFileGambar = `${tabAktif}_${namaLembar}.png`;
+  } else {
+    return;
+  }
+
+  const pathGambar = `assets/gambar/${namaFileGambar}`;
+
+  elToast.classList.remove('toast-sembunyi');
+  elSpinner.style.display = 'block';
+  elTeks.textContent = `Menyiapkan unduhan ${namaFileGambar}...`;
+
+  try {
+    const res = await fetch(pathGambar);
+    if (!res.ok) {
+      throw new Error(`File ${pathGambar} tidak ditemukan.`);
+    }
+    const blob = await res.blob();
+    const blobUrl = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = namaFileGambar;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+
+    elSpinner.style.display = 'none';
+    elTeks.textContent = `✅ ${namaFileGambar} berhasil diunduh`;
+  } catch (err) {
+    console.error("Gagal mengunduh gambar:", err);
+    elSpinner.style.display = 'none';
+    elTeks.textContent = `❌ File ${namaFileGambar} belum tersedia`;
+  }
+
+  setTimeout(() => {
+    elToast.classList.add('toast-sembunyi');
+  }, 2800);
+}
 
     let sisaDetik = 12;
     const elDetik = document.getElementById('hitung-detik');
